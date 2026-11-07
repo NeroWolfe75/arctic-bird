@@ -1,4 +1,4 @@
-/* Arctic Bird 0.3.19 — оболочка окна создания письма.
+/* Arctic Bird 0.3.21 — оболочка окна создания письма.
  * Только цвета и границы. Не меняем поля, размеры и отправку письма. */
 @-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
   @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
@@ -102,6 +102,20 @@
       border-color: var(--f11-line) !important;
     }
     #languageStatusButton { color: var(--f11-secondary) !important; }
+    /* Значки форматирования используют context-fill как основной цвет.
+     * Передаём полный тон Arctic на кнопку и на сам значок, чтобы правило
+     * 20%-ной заливки контурных SVG из interface-icons.css не затемняло их.
+     * Тон уже учитывает hover, checked и disabled; opacity не меняем. */
+    :root #FormatToolbar toolbarbutton.formatting-button,
+    :root #FormatToolbar toolbarbutton.formatting-button > .toolbarbutton-icon,
+    :root :is(#AlignPopup, #InsertPopup) > menuitem.menuitem-iconic,
+    :root :is(#AlignPopup, #InsertPopup) > menuitem.menuitem-iconic
+      :is(.menu-iconic-icon, .menu-icon) {
+      -moz-context-properties: fill, stroke, fill-opacity, stroke-opacity;
+      fill: var(--f11-ui-icon-tone, var(--f11-secondary)) !important;
+      stroke: var(--f11-ui-icon-tone, var(--f11-secondary)) !important;
+      fill-opacity: 1 !important;
+    }
     /* Betterbird: только оформление переключателя, штатные content,
      * размеры, translate, видимость и mail.dark-reader-compose не меняем. */
     #darkReaderToggleCompose #disableDarkReaderCompose {
