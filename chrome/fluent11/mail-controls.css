@@ -1,8 +1,29 @@
-/* Arctic Bird 0.3.8 — Quick Filter, карточки писем и панель вложений.
+/* Arctic Bird 0.3.22 — Quick Filter, карточки писем и панель вложений.
  * Только оболочка почты; содержимое писем и реальные файлы не изменяются. */
 @-moz-document url("chrome://messenger/content/messenger.xhtml"),
   url-prefix("about:3pane"), url-prefix("about:message") {
   @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+    /* Счётчики образуют столбец: Selected добавляет строку, а не ширину.
+     * Панель кнопок не сжимается при появлении второго счётчика.
+     * hidden на самих счётчиках остаётся под управлением клиента. */
+    #threadPaneHeaderBar > .list-header-bar-container-start {
+      flex: 1 1 0% !important;
+      min-inline-size: 0 !important;
+    }
+    #threadPaneHeaderBar #threadPaneFolderCountContainer {
+      display: flex !important;
+      flex-direction: column !important;
+      min-inline-size: 0 !important;
+    }
+    #threadPaneHeaderBar > .list-header-bar-container-end {
+      flex: 0 0 auto !important;
+      min-inline-size: max-content !important;
+    }
+    #threadPaneHeaderBar #threadPaneQuickFilterButton {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+    }
+
     /* Кнопка в заголовке списка и её вариант в универсальной панели.
      * aria-pressed остаётся штатным источником выбранного состояния. */
     :is(#threadPaneQuickFilterButton, button[is="quick-filter-bar-toggle"]) {
