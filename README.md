@@ -2,7 +2,7 @@
 
 A refined dark CSS theme for **Betterbird and Thunderbird**, designed around near-black surfaces, quiet separators, monochrome icons and restrained blue accents. The Arctic palette comes from **Brackets Refined — Arctic for Zed**.
 
-[Русский](README-RU.md) · Version **0.3.22** · Windows 11
+[Русский](README-RU.md) · Version **0.3.23** · Windows 11
 
 ![Arctic theme: compact top tabs, folder pane, message cards and reading pane](docs/images/arctic-overview.png)
 
@@ -82,6 +82,10 @@ Replace only `chrome/fluent11/compose.css` and restart. Formatting toolbar icons
 ### Updating from 0.3.21
 
 Replace only `chrome/fluent11/mail-controls.css` and restart. The message and selection counters now form a vertical column; showing Selected adds a second line instead of squeezing the folder title and Quick Filter controls. Existing hidden states and counts remain controlled by the application. Native Betterbird rendering still needs visual verification.
+
+### Updating from 0.3.22
+
+Replace only `chrome/fluent11/compact-header.css` and restart. Tabs have a 3 CSS px top gap, with their minimum height reduced by the same amount to preserve the header height and bottom alignment. Native Betterbird rendering needs visual verification.
 
 ## Update or remove
 

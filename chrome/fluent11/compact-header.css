@@ -1,4 +1,4 @@
-/* Arctic Bird 0.3.8 — верхняя строка с отдельной ячейкой выбора разделов.
+/* Arctic Bird 0.3.23 — верхняя строка с отдельной ячейкой выбора разделов.
  * Сетка раскрывает HTML-обёртки display:contents; узлы и обработчики
  * приложения не перемещаются. В режиме настройки — штатная компоновка. */
 @-moz-document url("chrome://messenger/content/messenger.xhtml") {
@@ -82,13 +82,18 @@
     :root:not(.customizingUnifiedToolbar):has(#titlebar > #tabs-toolbar) :is(.tabmail-tab, #alltabs-button, #spacesPinnedButton, #button-appmenu, #notification-popup-box) { -moz-window-dragging: no-drag; }
     #navigation-toolbox #tabmail-tabs, #navigation-toolbox #tabmail-arrowscrollbox { align-items: stretch !important; align-self: stretch !important; }
     #navigation-toolbox #tabmail-arrowscrollbox::part(scrollbox) { align-items: stretch !important; }
-    #navigation-toolbox .tabmail-tab { min-block-size: var(--f11-header-height) !important; }
     #navigation-toolbox .tabmail-tab, #navigation-toolbox .tab-stack {
       align-self: stretch !important;
       block-size: auto !important;
       max-block-size: none !important;
       margin-block: 0 !important;
       padding-block: 0 !important;
+    }
+    /* Просвет над вкладками входит в прежнюю высоту строки.
+     * Нижний край и соединение активной вкладки с панелями остаются на месте. */
+    #navigation-toolbox .tabmail-tab {
+      min-block-size: calc(var(--f11-header-height) - 3px) !important;
+      margin-block-start: 3px !important;
     }
     /* Нижняя граница контейнера занимает ещё 1px. */
     :root:not(.customizingUnifiedToolbar):has(#titlebar > #tabs-toolbar) .titlebar-button { min-block-size: calc(var(--f11-header-height) - 1px) !important; padding-block: 0 !important; }
