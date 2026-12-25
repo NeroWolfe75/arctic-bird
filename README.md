@@ -2,7 +2,7 @@
 
 A refined dark CSS theme for **Betterbird and Thunderbird**, designed around near-black surfaces, quiet separators, monochrome icons and restrained blue accents. The Arctic palette comes from **Brackets Refined — Arctic for Zed**.
 
-[Русский](README-RU.md) · Version **0.3.27** · Windows 11
+[Русский](README-RU.md) · Version **0.3.28** · Windows 11
 
 ![Arctic theme: compact top tabs, folder pane, message cards and reading pane](docs/images/arctic-overview.png)
 
@@ -98,6 +98,10 @@ Replace only `chrome/fluent11/message-header.css` and restart. The star now has 
 ### Updating from 0.3.26
 
 Replace `chrome/fluent11/message-header.css` and `chrome/fluent11/message-content.css`, then restart. The reader-mode switch is now a compact sun/moon button at the bottom-right of the message header, including messages with extra fields. The message palette follows the native dark-reader preference, so switching it off restores native message colors. The user confirmed switching and the revised placement in Betterbird. Keep your `settings.css`.
+
+### Updating from 0.3.27
+
+Replace only `chrome/fluent11/message-header.css` and restart. Header row gaps are reduced to 4 CSS px. The attachment paperclip aligns with the avatar, with the disclosure arrow after the summary. Betterbird uses a single 1 CSS px separator above top attachments while preserving splitter interaction. The user confirmed the final appearance. Keep your `settings.css`.
 
 ## Update or remove
 

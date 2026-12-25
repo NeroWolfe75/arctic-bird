@@ -1,8 +1,56 @@
-/* Arctic Bird 0.3.27 — шапка письма и кнопка режима чтения.
+/* Arctic Bird 0.3.28 — шапка письма и кнопка режима чтения.
  * Штатные команды, порядок полей и содержимое письма не меняются. */
 @-moz-document url-prefix("about:message"),
   url-prefix("chrome://messenger/content/aboutMessage.xhtml") {
   @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+    /* Уплотнение шапки: штатный межстрочный зазор 6px → 4px.
+     * Внутренний зазор имени/адреса, размеры и порядок элементов прежние. */
+    #messageHeader,
+    #messageHeader #extraHeadersArea {
+      row-gap: 4px !important;
+    }
+
+    /* Скрепка по левому краю аватара (reader-padding минус его сдвиг 4px).
+     * Стрелка после сводки: сохраняем её размер и штатные обработчики.
+     * DOM и клавиатурный порядок не меняются; меняется только flex-order. */
+    #attachmentBar {
+      padding-inline-start: max(0px, calc(var(--f11-reader-padding, 16px) - 4px)) !important;
+    }
+    #attachmentBar > #attachmentInfo {
+      order: 0;
+      min-inline-size: 0;
+    }
+    #attachmentBar #attachmentIcon {
+      margin-inline-start: 0 !important;
+    }
+    #attachmentBar > #attachmentToggle {
+      order: 1;
+      flex-shrink: 0;
+      margin-inline: 6px 0 !important;
+    }
+    #attachmentBar > spacer {
+      order: 2;
+    }
+    #attachmentBar > #attachment-view-toolbox {
+      order: 3;
+      flex-shrink: 0;
+    }
+
+    /* Betterbird: одну границу рисует штатный header-splitter.
+     * Убираем соседние рамки, не меняя высоту области захвата,
+     * обработчики, скрытие и штатное выделение при наведении/фокусе.
+     * В Thunderbird без header-splitter сохраняется прежняя рамка. */
+    #messagepanebox:has(> #header-splitter) #messageHeader {
+      border-block-end-width: 0 !important;
+    }
+    #header-splitter:not(:hover, :focus) {
+      border-block-start: 1px solid var(--f11-line) !important;
+    }
+    #header-splitter:not([collapsed="true"], [collapsed="collapsed"], [collapsed=""])
+      + #attachmentView[location="top"] {
+      border-block-start-width: 0 !important;
+    }
+
     /* Первый уровень: тема. Размер берётся из прежнего settings.css. */
     #messageHeader #expandedsubjectBox {
       color: var(--f11-text) !important;
@@ -219,4 +267,5 @@
     }
   }
 }
+
 
