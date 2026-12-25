@@ -1,4 +1,4 @@
-/* Arctic Bird 0.3.25 — выравнивание строк шапки и отступ аватара.
+/* Arctic Bird 0.3.26 — выравнивание строк шапки и отступ аватара.
  * Штатные команды, порядок полей и содержимое письма не меняются. */
 @-moz-document url-prefix("about:message"),
   url-prefix("chrome://messenger/content/aboutMessage.xhtml") {
@@ -97,6 +97,43 @@
     #messageHeader.message-header-show-recipient-avatar #expandedfromBox .recipient-avatar {
       margin-inline-start: -4px !important;
       margin-inline-end: 10px !important;
+    }
+
+    /* Звезда — кнопка того же ряда, с общей рамкой и высотой.
+     * .flagged и aria-pressed по-прежнему меняет клиент. */
+    #messageHeader #starMessageButton:not([hidden]) {
+      appearance: none !important;
+      box-sizing: border-box !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      min-block-size: var(--message-header-button-height, 24px) !important;
+      block-size: var(--message-header-button-height, 24px) !important;
+      inline-size: calc(var(--message-header-button-height, 24px) + 4px) !important;
+      min-inline-size: 24px;
+      flex-shrink: 0;
+      margin: 0 !important;
+      padding: 3px !important;
+      border: 1px solid var(--f11-line) !important;
+      border-radius: var(--f11-radius, 6px) !important;
+      background-color: transparent !important;
+      color: var(--f11-secondary) !important;
+    }
+    #messageHeader #starMessageButton:not(.flagged) {
+      stroke: currentColor !important;
+      fill: color-mix(in srgb, currentColor 20%, transparent) !important;
+    }
+    #messageHeader #starMessageButton:not(:disabled):hover {
+      color: var(--f11-text) !important;
+      background-color: var(--f11-hover) !important;
+    }
+    #messageHeader #starMessageButton:not(:disabled):active {
+      background-color: var(--f11-pressed) !important;
+    }
+    #messageHeader #starMessageButton > img {
+      inline-size: 16px;
+      block-size: 16px;
     }
 
     /* Штатный переключатель светлого/тёмного чтения. checked имеет
