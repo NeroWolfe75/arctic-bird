@@ -106,7 +106,7 @@ editor.js загружает нативный editorContent.css как AGENT_SHE
 
 Проверены источники, селекторы, CSS-переменные и HTML-модели. Настоящий Betterbird/Thunderbird под Windows в этой среде не запускался. Нативное рисование context-fill/context-stroke в Gecko, каждый режим скрытия панели, XUL-деревья, масштабирование и все диалоги требуют проверки в приложении. Chromium не подтверждает эти особенности Gecko.
 
-## Шапка письма 0.3.24
+## Шапка письма 0.3.24 (историческая, отменена)
 
 Модуль message-header.css визуально раскрывает через display:contents обёртки headerSenderToolbarContainer, expandedtoRow, headerSubjectSecurityContainer и expandedButtonsBox, только если на них нет hidden. Внешний messageHeader — двухколоночная сетка. expandedsubjectRow расположен первым, expandedfromRow и один из штатных dateLabel/dateLabelSubject — следующими; header-view-toolbox и buttonsBox идут после всех полей. Динамические поля extraHeadersArea сохраняются.
 
@@ -115,3 +115,11 @@ starMessageButton расположен в правом верхнем углу �
 Правка не меняет DOM и обработчики. Порядок обхода клавишей Tab остаётся исходным и может отличаться от нового визуального порядка. Видимость отдельных кнопок, строк, дат, cryptoBox и переключателя чтения остаётся под управлением клиента. Нельзя принудительно показывать скрытые команды для повторения картинки макета.
 
 При ширине документа about:message до 600 CSS px сетка одноколоночная. Синтаксис CSS и 28 идентификаторов сверены с msgHdrView.inc.xhtml в releases-comm-central/master. Нативный Betterbird под Windows не запускался; XUL-кнопки, переносы, режим всех заголовков и взаимодействия требуют проверки в приложении.
+
+## Выравнивание шапки 0.3.25
+
+Восстановлен message-header.css из 0.3.23. Новые правила ограничены отступами, не используют display:contents, order, новую сетку или абсолютное позиционирование.
+
+В режиме .message-header-show-recipient-avatar.message-header-hide-label-column все прямые .message-header-row, кроме headerSenderToolbarContainer, и extraHeadersArea получают padding-inline-start: calc(var(--recipient-avatar-size) + 6px). Это суммарная ширина штатного аватара с его правым отступом. Вложенные строки повторного отступа не получают. При выключенном аватаре или видимой колонке подписей выравнивание строк остаётся штатным.
+
+У аватара margin-inline-start: -4px и margin-inline-end: 10px вместо исходных 0/6px. Суммарная ширина сохраняется; текст отправителя не смещается. Размер аватара, hidden и обработчики не переопределяются. Правила используют логические стороны для RTL. Панель вложений не входит в область правки.
