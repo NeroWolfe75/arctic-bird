@@ -2,7 +2,7 @@
 
 A refined dark CSS theme for **Betterbird and Thunderbird**, designed around near-black surfaces, quiet separators, monochrome icons and restrained blue accents. The Arctic palette comes from **Brackets Refined — Arctic for Zed**.
 
-[Русский](README-RU.md) · Version **0.3.26** · Windows 11
+[Русский](README-RU.md) · Version **0.3.27** · Windows 11
 
 ![Arctic theme: compact top tabs, folder pane, message cards and reading pane](docs/images/arctic-overview.png)
 
@@ -95,6 +95,10 @@ Replace only `chrome/fluent11/message-header.css` and restart. Version 0.3.25 re
 
 Replace only `chrome/fluent11/message-header.css` and restart. The star now has the same thin outline, rounded corners and row height as the header buttons. Its native flagged state is preserved. Native visual verification is pending.
 
+### Updating from 0.3.26
+
+Replace `chrome/fluent11/message-header.css` and `chrome/fluent11/message-content.css`, then restart. The reader-mode switch is now a compact sun/moon button at the bottom-right of the message header, including messages with extra fields. The message palette follows the native dark-reader preference, so switching it off restores native message colors. The user confirmed switching and the revised placement in Betterbird. Keep your `settings.css`.
+
 ## Update or remove
 
 To update, close the application, back up `chrome`, and keep a separate copy of your **`fluent11/settings.css`**. Replace `fluent11`, `userChrome.css` and `userContent.css`, then restore your settings file and restart.
@@ -106,7 +110,7 @@ To remove the theme, close the application and restore your previous `chrome` fo
 Developed with Betterbird on Windows 11. Selectors were reviewed against **Betterbird 153.5.0esr-bb11** Windows resources and **Thunderbird 158.0** source. Other versions and platforms may require adjustments. A number of changes were verified in browser models rather than a native Betterbird instance; see the [compatibility notes](docs/COMPATIBILITY-RU.md) and [validation notes](docs/VALIDATION-RU.md).
 
 - The compact top layout is intended for horizontal tabs. Below 1100 CSS pixels, search moves to a second row. If needed, disable the `compact-header.css` import in `userChrome.css`.
-- `message-content.css` keeps the reading surface aligned with the theme. The native light/dark reader switch may therefore not restore an unstyled light background. Disable that import in `userContent.css` if you prefer native message-background behavior.
+- `message-content.css` applies the Arctic message palette only while `mail.dark-reader.enabled` is on. The reader-mode button restores native message colors when switched off. The surrounding application remains themed.
 - CSS preserves the native message actions; it does not move commands into the **More** menu.
 - Third-party extension pages, custom message HTML and some closed UI components may retain their own colors. The theme does not make every email layout monochrome.
 

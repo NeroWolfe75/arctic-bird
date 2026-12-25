@@ -1,4 +1,4 @@
-/* Arctic Bird 0.3.26 — выравнивание строк шапки и отступ аватара.
+/* Arctic Bird 0.3.27 — шапка письма и кнопка режима чтения.
  * Штатные команды, порядок полей и содержимое письма не меняются. */
 @-moz-document url-prefix("about:message"),
   url-prefix("chrome://messenger/content/aboutMessage.xhtml") {
@@ -136,48 +136,77 @@
       block-size: 16px;
     }
 
-    /* Штатный переключатель светлого/тёмного чтения. checked имеет
-     * исходное значение Betterbird; размеры, положение ползунка,
-     * смена луны/солнца и видимость остаются под управлением клиента. */
-    #darkReaderToggle #disableDarkReader {
-      color: var(--f11-secondary) !important;
-      background-color: var(--f11-field) !important;
-      border-color: var(--f11-line) !important;
+    /* Кнопка режима чтения вместо тумблера.
+     * Тот же checkbox, checked и штатные солнце/луна; DOM и обработчики
+     * не меняются. Кнопка привязана к нижнему краю всей шапки. */
+    #messageHeader {
+      position: relative !important;
     }
-    #darkReaderToggle #disableDarkReader::before {
-      background-color: var(--f11-secondary) !important;
-      border-color: var(--f11-line) !important;
+    #darkReaderToggle {
+      position: absolute !important;
+      inset-block-end: 6px !important;
+      inset-inline-end: var(--f11-reader-padding, 16px) !important;
+      margin: 0 !important;
+      line-height: 1;
+    }
+    /* Тема и поля после неё могут оказаться последней строкой шапки.
+     * Оставляем справа ширину кнопки и зазор для длинных значений. */
+    #messageHeader #headerSubjectSecurityContainer,
+    #messageHeader #headerSubjectSecurityContainer ~ .message-header-row,
+    #messageHeader #extraHeadersArea {
+      padding-inline-end: calc(var(--message-header-button-height, 24px) + 16px) !important;
+    }
+    #darkReaderToggle #disableDarkReader {
+      appearance: none !important;
+      position: relative !important;
+      box-sizing: border-box !important;
+      inline-size: calc(var(--message-header-button-height, 24px) + 4px) !important;
+      block-size: var(--message-header-button-height, 24px) !important;
+      min-inline-size: 24px !important;
+      min-block-size: var(--message-header-button-height, 24px) !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 1px solid var(--f11-line) !important;
+      border-radius: var(--f11-radius, 6px) !important;
+      background-color: transparent !important;
+      color: var(--f11-secondary) !important;
       box-shadow: none !important;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    /* Убираем только бегунок. Сам checkbox сохраняет фокус и состояние. */
+    #darkReaderToggle #disableDarkReader::before {
+      display: none !important;
     }
     #darkReaderToggle #disableDarkReader::after {
-      stroke: var(--f11-secondary) !important;
-      fill: color-mix(in srgb, var(--f11-secondary) 20%, transparent) !important;
+      position: absolute !important;
+      inset: 0 !important;
+      inline-size: auto !important;
+      block-size: auto !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      translate: none !important;
+      transform: none !important;
+      pointer-events: none;
+      -moz-context-properties: fill, stroke;
+      stroke: currentColor !important;
+      fill: color-mix(in srgb, currentColor 20%, transparent) !important;
     }
     #darkReaderToggle #disableDarkReader:enabled:hover {
+      color: var(--f11-text) !important;
       background-color: var(--f11-hover) !important;
     }
-    #darkReaderToggle #disableDarkReader:not(:checked):enabled:hover::before {
-      background-color: var(--f11-text) !important;
-    }
-    #darkReaderToggle #disableDarkReader:not(:checked):enabled:hover::after {
-      stroke: var(--f11-text) !important;
-      fill: color-mix(in srgb, var(--f11-text) 20%, transparent) !important;
-    }
     #darkReaderToggle #disableDarkReader:checked {
-      background-color: var(--f11-selection-idle) !important;
-    }
-    #darkReaderToggle #disableDarkReader:checked::before {
-      background-color: var(--f11-accent) !important;
-    }
-    #darkReaderToggle #disableDarkReader:checked::after {
-      stroke: var(--f11-accent) !important;
-      fill: color-mix(in srgb, var(--f11-accent) 20%, transparent) !important;
+      color: var(--f11-accent) !important;
+      background-color: transparent !important;
     }
     #darkReaderToggle #disableDarkReader:checked:enabled:hover {
-      background-color: var(--f11-selection) !important;
+      background-color: var(--f11-hover) !important;
     }
-    #darkReaderToggle #disableDarkReader:enabled:active,
-    #darkReaderToggle #disableDarkReader:checked:enabled:active {
+    #darkReaderToggle #disableDarkReader:enabled:active {
       background-color: var(--f11-pressed) !important;
     }
     #darkReaderToggle #disableDarkReader:focus-visible {
@@ -186,7 +215,8 @@
     }
     #darkReaderToggle #disableDarkReader:disabled {
       opacity: 0.45 !important;
-      cursor: default !important;
+      cursor: default;
     }
   }
 }
+
