@@ -1,5 +1,5 @@
-/* Arctic Bird 0.3.14 — иерархия шапки и переключатель режима чтения, только CSS.
- * Штатные команды, порядок полей и содержимое письма не меняются. */
+/* Arctic Bird 0.3.24 — компактная шапка: тема, отправитель, действия.
+ * Только CSS: штатные команды, поля и содержимое письма сохраняются. */
 @-moz-document url-prefix("about:message"),
   url-prefix("chrome://messenger/content/aboutMessage.xhtml") {
   @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
@@ -15,7 +15,7 @@
 
     /* Второй уровень: имя отправителя. Используем уже заполненные клиентом
      * spans, чтобы адрес можно было оформить отдельно без разбора текста.
-     * Две строки показываются и при компактном варианте штатной шапки. */
+     * Полные имя и адрес доступны и при компактной штатной настройке. */
     #messageHeader #expandedfromBox .recipient-single-line {
       display: none !important;
     }
@@ -80,6 +80,196 @@
     #messageHeader .header-recipient:focus-visible {
       outline: 2px solid var(--f11-accent) !important;
       outline-offset: 1px !important;
+    }
+
+    /* Вариант 3: тема → отправитель и дата → поля → действия.
+     * display:contents раскрывает только обёртки; DOM, hidden, команды,
+     * адресные меню, подписи безопасности и клавиатурные обработчики штатные. */
+    #messageHeader:not([hidden]) {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      row-gap: 4px !important;
+      column-gap: 0 !important;
+      padding: 12px 16px 8px !important;
+      position: relative !important;
+      min-inline-size: 0 !important;
+      --recipient-avatar-size: 30px;
+      --recipient-avatar-margin-block-start: 0px;
+    }
+    #messageHeader > * {
+      grid-column: 1 / -1;
+      order: 40;
+      min-inline-size: 0;
+    }
+    #messageHeader :is(#headerSenderToolbarContainer,
+      #headerSubjectSecurityContainer, #expandedButtonsBox, #expandedtoRow):not([hidden]) {
+      display: contents !important;
+    }
+    #messageHeader #expandedsubjectRow {
+      grid-column: 1 / -1;
+      order: 10;
+      min-inline-size: 0;
+      margin-block-end: 4px;
+    }
+    #messageHeader:not(.in-conversation) #expandedsubjectRow {
+      padding-inline-end: 40px;
+    }
+    #messageHeader #expandedsubjectLabel {
+      display: none !important;
+    }
+    #messageHeader #expandedsubjectBox {
+      font-size: var(--f11-subject-size, 1.3rem) !important;
+      font-weight: 600 !important;
+      margin-block: 0 !important;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      /* Сохраняем нативные три строки и прокрутку очень длинной темы. */
+    }
+    #messageHeader #expandedfromRow {
+      grid-column: 1;
+      order: 20;
+      min-inline-size: 0;
+      align-self: center;
+    }
+    #messageHeader #expandedfromBox {
+      min-inline-size: 0;
+    }
+    #messageHeader #expandedfromBox .recipient-avatar {
+      inline-size: 30px !important;
+      block-size: 30px !important;
+      margin-block-start: 0 !important;
+      margin-inline-end: 8px !important;
+    }
+    #messageHeader #expandedfromBox .recipient-multi-line {
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      align-items: baseline !important;
+      column-gap: 8px !important;
+      row-gap: 0 !important;
+    }
+    #messageHeader #expandedfromBox .recipient-multi-line-name {
+      font-size: 1em !important;
+    }
+    #messageHeader #expandedfromBox .recipient-multi-line-address {
+      font-size: 0.95em !important;
+    }
+    #messageHeader :is(#dateLabel, #dateLabelSubject) {
+      grid-column: 2;
+      order: 20;
+      align-self: center !important;
+      justify-self: end;
+      margin: 0 !important;
+      margin-inline-start: 16px !important;
+      white-space: nowrap;
+    }
+    #messageHeader #expandedtoRow > .header-row-grow {
+      grid-column: 1 / -1;
+      order: 30;
+      min-inline-size: 0;
+    }
+    #messageHeader .message-header-row,
+    #messageHeader .header-row-grow {
+      min-inline-size: 0;
+    }
+    #messageHeader :is(.message-header-label, .row-heading) {
+      color: var(--f11-secondary) !important;
+      opacity: 1 !important;
+    }
+    #messageHeader :is(.message-header-label, .row-heading):not(
+      #subjectHeading, #fromHeading, #tagsHeading, #expandedfromLabel, #expandedsubjectLabel) {
+      min-inline-size: 7ch;
+      margin-inline-start: 0;
+    }
+    #messageHeader > .message-header-row:not(#headerSenderToolbarContainer, #headerSubjectSecurityContainer),
+    #messageHeader #extraHeadersArea {
+      color: var(--f11-secondary);
+      font-size: 0.95em;
+    }
+    #messageHeader :is(.multi-recipient-row, .list-header-row, .header-row) {
+      min-inline-size: 0;
+    }
+    #messageHeader #header-view-toolbox {
+      grid-column: 1;
+      order: 100;
+      min-inline-size: 0;
+      margin: 4px 0 0 !important;
+      padding-block-start: 8px;
+      border-block-start: 1px solid var(--f11-line);
+      justify-content: flex-start !important;
+      align-self: stretch;
+    }
+    #messageHeader #header-view-toolbar {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      justify-content: flex-start !important;
+      align-items: center;
+      gap: 4px !important;
+    }
+    #messageHeader #buttonsBox {
+      grid-column: 2;
+      order: 100;
+      align-self: stretch;
+      align-items: center !important;
+      margin-block-start: 4px;
+      padding-block-start: 8px;
+      padding-inline-start: 12px;
+      border-block-start: 1px solid var(--f11-line);
+    }
+    #messageHeader:not(.in-conversation) #starMessageButton {
+      position: absolute;
+      inset-block-start: 12px;
+      inset-inline-end: 16px;
+      margin: 0;
+    }
+    #messageHeader #header-view-toolbar .message-header-view-button,
+    #messageHeader #header-view-toolbar .message-header-view-button > :is(
+      .toolbarbutton-menubutton-button, .toolbarbutton-menubutton-dropmarker) {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+    #messageHeader #header-view-toolbar .message-header-view-button:not([disabled]):not(:disabled):is(:hover, [open="true"]),
+    #messageHeader #header-view-toolbar .message-header-view-button:not([disabled]):not(:disabled):is(:hover, [open="true"]) > :is(
+      .toolbarbutton-menubutton-button, .toolbarbutton-menubutton-dropmarker) {
+      background-color: var(--f11-hover) !important;
+    }
+    #messageHeader #header-view-toolbar .message-header-view-button:not([disabled]):not(:disabled):active,
+    #messageHeader #header-view-toolbar .message-header-view-button:not([disabled]):not(:disabled):active > :is(
+      .toolbarbutton-menubutton-button, .toolbarbutton-menubutton-dropmarker) {
+      background-color: var(--f11-pressed) !important;
+    }
+    /* Тихое выделение ответа; меню Reply All/List остаётся составной кнопкой. */
+    #messageHeader #header-view-toolbar :is(#hdrReplyButton, #hdrReplyToSenderButton) {
+      border-color: var(--f11-line) !important;
+    }
+    #messageHeader #header-view-toolbar #hdrArchiveButton {
+      margin-inline-start: auto !important;
+    }
+    /* На узкой панели дата занимает строку под отправителем, не сжимая его.
+     * Действия и индикаторы безопасности тоже получают полную ширину. */
+    @media (max-width: 600px) {
+      #messageHeader:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding-inline: 12px !important;
+      }
+      #messageHeader :is(#dateLabel, #dateLabelSubject) {
+        grid-column: 1;
+        order: 25;
+        justify-self: start;
+        margin-inline-start: 0 !important;
+      }
+      #messageHeader :is(#header-view-toolbox, #buttonsBox) {
+        grid-column: 1;
+      }
+      #messageHeader #buttonsBox {
+        order: 110;
+        margin-block-start: 0;
+        padding: 0;
+        border-block-start: 0;
+      }
+      #messageHeader:not(.in-conversation) #starMessageButton {
+        inset-inline-end: 12px;
+      }
     }
 
     /* Штатный переключатель светлого/тёмного чтения. checked имеет
